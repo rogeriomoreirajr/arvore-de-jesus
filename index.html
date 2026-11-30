@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Árvore de Jesus · Devocional do Advento</title>
+<meta name="description" content="Devocional do Advento: 25 dias para esperar o Natal com Jesus no centro.">
+<meta name="theme-color" content="#f7f3ec">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌲%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Lora:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f3ec; --card:#fffdf9; --ink:#2b2823; --muted:#7a7266; --line:#e6dfd3;
+  --accent:#2f5d46; --accent-ink:#fff; --soft:#e9efe9;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#16150f;--card:#1d1c15;--ink:#ece6da;--muted:#9b9486;--line:#2d2b22;--accent:#8fc2a3;--accent-ink:#10150f;--soft:#232a23}
+}
+:root[data-theme="dark"]{--bg:#16150f;--card:#1d1c15;--ink:#ece6da;--muted:#9b9486;--line:#2d2b22;--accent:#8fc2a3;--accent-ink:#10150f;--soft:#232a23}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Lora,Georgia,serif;line-height:1.75;-webkit-font-smoothing:antialiased}
+.wrap{max-width:680px;margin:0 auto;padding:0 20px}
+header.wrap{padding:44px 20px 8px;text-align:center}
+.eyebrow{font:500 12px/1 Inter,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+h1{font:600 clamp(34px,7vw,46px)/1.1 "Cormorant Garamond",serif;margin:12px 0 0;letter-spacing:.01em}
+.tools{display:flex;justify-content:center;gap:18px;margin-top:14px;font:400 13px Inter,sans-serif}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.link{color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+.link:hover{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+
+/* date picker */
+.picker{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);margin-top:22px}
+.picker .wrap{display:flex;align-items:center;gap:6px;padding-top:10px;padding-bottom:10px}
+.nav{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);color:var(--muted);font-size:18px;line-height:1}
+.nav:hover:not(:disabled){color:var(--accent);border-color:var(--accent)}
+.nav:disabled{opacity:.35;cursor:default}
+.strip{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding:2px;flex:1}
+.strip::-webkit-scrollbar{display:none}
+.chip{flex:none;scroll-snap-align:center;width:44px;padding:5px 0 6px;border-radius:12px;border:1px solid transparent;text-align:center;font-family:Inter,sans-serif}
+.chip small{display:block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.chip b{display:block;font:600 19px/1.2 "Cormorant Garamond",serif}
+.chip:hover{border-color:var(--line)}
+.chip[aria-current="true"]{background:var(--accent);color:var(--accent-ink)}
+.chip[aria-current="true"] small{color:inherit;opacity:.8}
+.chip.today:not([aria-current="true"]){border-color:var(--accent)}
+
+/* content */
+main.wrap{padding:52px 20px 30px}
+.day-n{font:500 12px/1 Inter,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);text-align:center}
+h2{font:600 clamp(30px,6vw,40px)/1.15 "Cormorant Garamond",serif;text-align:center;margin:12px 0 18px}
+.refs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 6px;padding:0;list-style:none}
+.refs li{font:400 13px Inter,sans-serif;color:var(--accent);background:var(--soft);padding:4px 12px;border-radius:999px}
+.orn-img{margin:30px auto 34px;width:min(200px,56vw)}
+.orn-img img{display:block;width:100%;height:auto;border-radius:26px;background:#fff;box-shadow:0 1px 0 var(--line),0 10px 30px -14px rgba(120,40,40,.35)}
+.orn{text-align:center;color:var(--muted);letter-spacing:.6em;margin:26px 0 30px;font-size:13px}
+article p{margin:0 0 1.35em;font-size:18.5px;hyphens:auto;text-wrap:pretty}
+article p:first-of-type::first-letter{font:600 3.6em/.8 "Cormorant Garamond",serif;float:left;padding:.08em .1em 0 0;color:var(--accent)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:40px;font:400 14px Inter,sans-serif}
+.pager button{padding:10px 16px;border:1px solid var(--line);border-radius:999px;color:var(--muted);background:var(--card)}
+.pager button:hover:not(:disabled){color:var(--accent);border-color:var(--accent)}
+.pager button:disabled{visibility:hidden}
+footer.wrap{padding:30px 20px 50px;text-align:center;font:400 12.5px/1.7 Inter,sans-serif;color:var(--muted);border-top:1px solid var(--line)}
+.fade{animation:f .35s ease both}
+@keyframes f{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.fade{animation:none}}
+
+/* about dialog */
+dialog{border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);max-width:620px;width:calc(100% - 32px);max-height:85vh;padding:0}
+dialog::backdrop{background:rgba(0,0,0,.4)}
+.dlg{padding:26px 26px 22px;overflow:auto;max-height:85vh}
+dialog h3{font:600 26px "Cormorant Garamond",serif;margin:22px 0 6px}
+dialog h3:first-child{margin-top:0}
+dialog p{font-size:15.5px;line-height:1.7;margin:0 0 .9em}
+dialog dt{font:500 12px Inter,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);margin-top:10px}
+dialog dd{margin:0;font-size:15.5px}
+dialog a{color:var(--accent)}
+.close{float:right;font:400 22px/1 Inter,sans-serif;color:var(--muted)}
+@media print{.picker,.tools,.pager,.close{display:none}body{background:#fff;color:#000}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <div class="eyebrow">Devocional do Advento</div>
+  <h1>A Árvore de Jesus</h1>
+  <div class="tools">
+    <button class="link" id="about">Sobre</button>
+    <button class="link" id="theme" aria-label="Alternar tema claro/escuro">Tema</button>
+  </div>
+</header>
+
+<nav class="picker" aria-label="Selecionar dia">
+  <div class="wrap">
+    <button class="nav" id="prev" aria-label="Dia anterior">‹</button>
+    <div class="strip" id="strip" role="list"></div>
+    <button class="nav" id="next" aria-label="Próximo dia">›</button>
+  </div>
+</nav>
+
+<main class="wrap" id="main" aria-live="polite"></main>
+
+<footer class="wrap" id="foot"></footer>
+
+<dialog id="dlg"><div class="dlg" id="dlgBody"></div></dialog>
+
+<script src="data.js"></script>
+<script>
+(function(){
+  var D = window.DEVOCIONAL;
+  if(!D){
+    document.getElementById('main').innerHTML = '<p style="text-align:center">Não foi possível carregar o conteúdo. Verifique se o arquivo <b>data.js</b> está na mesma pasta do <b>index.html</b> (com esse nome exato, em minúsculas) e recarregue a página.</p>';
+    return;
+  }
+  var days = D.days;
+  var $ = function(id){return document.getElementById(id)};
+  var strip = $('strip'), main = $('main'), cur = 1;
+
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  var small = ['a','o','as','os','e','de','da','do','das','dos'];
+  function title(s){
+    return s.toLocaleLowerCase('pt-BR').split(' ').map(function(w,i){
+      return (i && small.indexOf(w) > -1) ? w : w.charAt(0).toLocaleUpperCase('pt-BR') + w.slice(1);
+    }).join(' ');
+  }
+
+  // dia de hoje (1–25 de dezembro); fora do período, usa o dia 1 (antes) ou 25 (depois)
+  function todayDay(){
+    var t = new Date(), m = t.getMonth(), d = t.getDate();
+    if(m === 11) return Math.min(d, 25);
+    return null;
+  }
+  var tod = todayDay();
+
+  // chips
+  days.forEach(function(x){
+    var b = document.createElement('button');
+    b.className = 'chip' + (x.day === tod ? ' today' : '');
+    b.setAttribute('role','listitem');
+    b.dataset.day = x.day;
+    b.innerHTML = '<small>dez</small><b>' + x.day + '</b>';
+    b.title = 'Dia ' + x.day + ' · ' + title(x.title);
+    b.addEventListener('click', function(){ go(x.day, true); });
+    strip.appendChild(b);
+  });
+
+  function go(n, scroll){
+    n = Math.max(1, Math.min(days.length, n)); cur = n;
+    var x = days[n-1];
+    main.innerHTML =
+      '<div class="fade">' +
+      '<div class="day-n">Dia ' + x.day + ' de ' + days.length + '</div>' +
+      '<h2>' + esc(title(x.title)) + '</h2>' +
+      '<ul class="refs">' + x.references.map(function(r){return '<li>'+esc(r)+'</li>'}).join('') + '</ul>' +
+      '<figure class="orn-img"><img src="' + esc(x.image) + '" width="520" height="520" alt="Enfeite do dia ' + x.day + ': ' + esc(title(x.title)) + '"></figure>' +
+      '<article>' + x.paragraphs.map(function(p){return '<p>'+esc(p)+'</p>'}).join('') + '</article>' +
+      '<div class="pager">' +
+        '<button id="pp"' + (n===1?' disabled':'') + '>← ' + (n>1 ? esc(title(days[n-2].title)) : '') + '</button>' +
+        '<button id="pn"' + (n===days.length?' disabled':'') + '>' + (n<days.length ? esc(title(days[n].title)) : '') + ' →</button>' +
+      '</div></div>';
+    var pp = $('pp'), pn = $('pn');
+    pp.onclick = function(){ go(cur-1, true); window.scrollTo({top:0}); };
+    pn.onclick = function(){ go(cur+1, true); window.scrollTo({top:0}); };
+    $('prev').disabled = n === 1; $('next').disabled = n === days.length;
+    Array.prototype.forEach.call(strip.children, function(c){
+      var on = +c.dataset.day === n;
+      if(on){ c.setAttribute('aria-current','true'); if(scroll) strip.scrollTo({left:c.offsetLeft-strip.clientWidth/2+c.offsetWidth/2,behavior:'smooth'}); }
+      else c.removeAttribute('aria-current');
+    });
+    try{ history.replaceState(null,'','#dia-'+n); }catch(e){}
+    document.title = 'Dia ' + n + ' · ' + title(x.title) + ' — A Árvore de Jesus';
+  }
+  $('prev').onclick = function(){ go(cur-1, true); };
+  $('next').onclick = function(){ go(cur+1, true); };
+  document.addEventListener('keydown', function(e){
+    if(e.target.closest && e.target.closest('dialog')) return;
+    if(e.key === 'ArrowLeft') go(cur-1, true);
+    if(e.key === 'ArrowRight') go(cur+1, true);
+  });
+
+  // sobre
+  var I = D.intro;
+  $('dlgBody').innerHTML =
+    '<button class="close" aria-label="Fechar" id="x">×</button>' +
+    '<h3>' + esc(I.advento.title) + '</h3>' + I.advento.paragraphs.map(function(p){return '<p>'+esc(p)+'</p>'}).join('') +
+    '<h3>' + esc(I.arvore.title) + '</h3>' + I.arvore.paragraphs.map(function(p){return '<p>'+esc(p)+'</p>'}).join('') +
+    '<p>' + I.arvore.footnotes[0].links.map(function(l){return '<a href="'+esc(l)+'" target="_blank" rel="noopener">'+esc(l.replace(/^https?:\/\//,''))+'</a>'}).join('<br>') + '</p>' +
+    '<h3>' + esc(I.comoUsar.title) + '</h3><dl>' +
+    I.comoUsar.steps.map(function(s){return '<dt>'+esc(s.label)+'</dt><dd>'+esc(s.text)+'</dd>'}).join('') + '</dl>' +
+    '<h3>Créditos</h3>' + D.credits.map(function(p){return '<p>'+esc(p)+'</p>'}).join('');
+  var dlg = $('dlg');
+  $('about').onclick = function(){ dlg.showModal(); };
+  $('x').onclick = function(){ dlg.close(); };
+  dlg.addEventListener('click', function(e){ if(e.target === dlg) dlg.close(); });
+
+  $('foot').innerHTML = esc(D.credits[0].replace(/\s+/g,' ')) ;
+
+  // tema
+  var root = document.documentElement;
+  try{ var t = localStorage.getItem('tema'); if(t) root.dataset.theme = t; }catch(e){}
+  $('theme').onclick = function(){
+    var dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme:dark)').matches;
+    root.dataset.theme = dark ? 'light' : 'dark';
+    try{ localStorage.setItem('tema', root.dataset.theme); }catch(e){}
+  };
+
+  var h = /^#dia-(\d+)$/.exec(location.hash);
+  go(h ? +h[1] : (tod || 1), true);
+})();
+</script>
+</body>
+</html>
