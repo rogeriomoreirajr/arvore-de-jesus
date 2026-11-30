@@ -184,9 +184,9 @@ window.DEVOCIONAL = {
   {
    "day": 10,
    "title": "O TABERNÁCULO",
-   "reference": "Êxodo 38:40; João 1:14",
+   "reference": "Êxodo 40:38; João 1:14",
    "references": [
-    "Êxodo 38:40",
+    "Êxodo 40:38",
     "João 1:14"
    ],
    "paragraphs": [

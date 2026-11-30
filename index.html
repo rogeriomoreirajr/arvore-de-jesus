@@ -54,8 +54,23 @@ main.wrap{padding:52px 20px 30px}
 h2{font:600 clamp(30px,6vw,40px)/1.15 "Cormorant Garamond",serif;text-align:center;margin:12px 0 18px}
 .refs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 6px;padding:0;list-style:none}
 .refs li{font:400 13px Inter,sans-serif;color:var(--accent);background:var(--soft);padding:4px 12px;border-radius:999px}
+.refs li.has-text{cursor:pointer;border:1px solid transparent}
+.refs li.has-text:hover{border-color:var(--accent)}
+/* texto bíblico: gaveta inferior */
+#dlgV{margin:auto auto 0;width:100%;max-width:680px;max-height:62vh;border-radius:18px 18px 0 0;border-bottom:0;overflow:hidden;box-shadow:0 -10px 40px -12px rgba(0,0,0,.35)}
+#dlgV[open]{display:flex;flex-direction:column;animation:up .28s ease both}
+#dlgV::backdrop{background:rgba(0,0,0,.25)}
+#dlgV .dlg{flex:1;min-height:0;max-height:none;padding-top:6px}
+.grip{flex:none;padding:10px 0 4px;cursor:grab;touch-action:none}
+.grip::before{content:"";display:block;width:42px;height:4px;margin:0 auto;border-radius:2px;background:var(--line)}
+@keyframes up{from{transform:translateY(100%)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){#dlgV[open]{animation:none}}
+.vs{margin:0 0 .7em;font-size:17px;line-height:1.65}
+.vs sup{font:500 11px Inter,sans-serif;color:var(--accent);margin-right:.3em}
+.vs-cap{font:500 12px Inter,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);margin:1.2em 0 .4em}
+.vs-src{font:400 12px Inter,sans-serif;color:var(--muted);margin-top:1.2em}
 .orn-img{margin:30px auto 34px;width:min(200px,56vw)}
-.orn-img img{display:block;width:100%;height:auto;border-radius:26px;background:#fff;box-shadow:0 1px 0 var(--line),0 10px 30px -14px rgba(120,40,40,.35)}
+.orn-img img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:50%;background:#fff;box-shadow:0 1px 0 var(--line),0 10px 30px -14px rgba(120,40,40,.35)}
 .orn{text-align:center;color:var(--muted);letter-spacing:.6em;margin:26px 0 30px;font-size:13px}
 article p{margin:0 0 1.35em;font-size:18.5px;hyphens:auto;text-wrap:pretty}
 article p:first-of-type::first-letter{font:600 3.6em/.8 "Cormorant Garamond",serif;float:left;padding:.08em .1em 0 0;color:var(--accent)}
@@ -105,8 +120,10 @@ dialog a{color:var(--accent)}
 <footer class="wrap" id="foot"></footer>
 
 <dialog id="dlg"><div class="dlg" id="dlgBody"></div></dialog>
+<dialog id="dlgV" aria-label="Texto bíblico"><div class="grip" id="grip" aria-hidden="true"></div><div class="dlg" id="dlgVBody"></div></dialog>
 
 <script src="data.js"></script>
+<script src="versiculos.js"></script>
 <script>
 (function(){
   var D = window.DEVOCIONAL;
@@ -146,6 +163,45 @@ dialog a{color:var(--accent)}
     strip.appendChild(b);
   });
 
+  // texto bíblico (NVI) das referências
+  var V = window.VERSICULOS || {};
+  var dlgV = $('dlgV');
+  function showVerses(ref){
+    var lastCap = null, html = '';
+    V[ref].forEach(function(v){
+      if(v[0] !== lastCap){
+        lastCap = v[0];
+        if(ref.indexOf(':') === -1 || /,.*:/.test(ref)) html += '<div class="vs-cap">Capítulo ' + v[0] + '</div>';
+      }
+      html += '<p class="vs"><sup>' + v[1] + '</sup>' + esc(v[2]) + '</p>';
+    });
+    $('dlgVBody').innerHTML = '<button class="close" aria-label="Fechar" id="xV">×</button><h3>' + esc(ref) + '</h3>' + html +
+      '<p class="vs-src">Nova Versão Internacional (NVI)</p>';
+    $('xV').onclick = function(){ dlgV.close(); };
+    dlgV.style.transform = ''; dlgV.style.transition = 'none'; dlgV.style.animation = '';
+    dlgV.showModal();
+    $('dlgVBody').scrollTop = 0;
+  }
+  dlgV.addEventListener('click', function(e){ if(e.target === dlgV) dlgV.close(); });
+
+  // arrastar a alça para baixo fecha a gaveta
+  (function(){
+    var grip = $('grip'), y0 = null;
+    grip.addEventListener('pointerdown', function(e){ y0 = e.clientY; grip.setPointerCapture(e.pointerId); dlgV.style.animation = 'none'; dlgV.style.transition = 'none'; });
+    grip.addEventListener('pointermove', function(e){
+      if(y0 === null) return;
+      dlgV.style.transform = 'translateY(' + Math.max(0, e.clientY - y0) + 'px)';
+    });
+    function end(e){
+      if(y0 === null) return;
+      var dy = e.clientY - y0; y0 = null;
+      dlgV.style.transition = 'transform .2s ease';
+      if(dy > 80){ dlgV.close(); } else { dlgV.style.transform = ''; }
+    }
+    grip.addEventListener('pointerup', end);
+    grip.addEventListener('pointercancel', end);
+  })();
+
   function go(n, scroll){
     n = Math.max(1, Math.min(days.length, n)); cur = n;
     var x = days[n-1];
@@ -153,13 +209,19 @@ dialog a{color:var(--accent)}
       '<div class="fade">' +
       '<div class="day-n">Dia ' + x.day + ' de ' + days.length + '</div>' +
       '<h2>' + esc(title(x.title)) + '</h2>' +
-      '<ul class="refs">' + x.references.map(function(r){return '<li>'+esc(r)+'</li>'}).join('') + '</ul>' +
+      '<ul class="refs">' + x.references.map(function(r){
+        return V[r] ? '<li class="has-text" role="button" tabindex="0" data-ref="'+esc(r)+'" title="Ler o texto (NVI)">'+esc(r)+'</li>' : '<li>'+esc(r)+'</li>';
+      }).join('') + '</ul>' +
       '<figure class="orn-img"><img src="' + esc(x.image) + '" width="520" height="520" alt="Enfeite do dia ' + x.day + ': ' + esc(title(x.title)) + '"></figure>' +
       '<article>' + x.paragraphs.map(function(p){return '<p>'+esc(p)+'</p>'}).join('') + '</article>' +
       '<div class="pager">' +
         '<button id="pp"' + (n===1?' disabled':'') + '>← ' + (n>1 ? esc(title(days[n-2].title)) : '') + '</button>' +
         '<button id="pn"' + (n===days.length?' disabled':'') + '>' + (n<days.length ? esc(title(days[n].title)) : '') + ' →</button>' +
       '</div></div>';
+    Array.prototype.forEach.call(main.querySelectorAll('.has-text'), function(li){
+      li.onclick = function(){ showVerses(li.dataset.ref); };
+      li.onkeydown = function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); showVerses(li.dataset.ref); } };
+    });
     var pp = $('pp'), pn = $('pn');
     pp.onclick = function(){ go(cur-1, true); window.scrollTo({top:0}); };
     pn.onclick = function(){ go(cur+1, true); window.scrollTo({top:0}); };
