@@ -13,12 +13,12 @@
 <style>
 :root{
   --bg:#f7f3ec; --card:#fffdf9; --ink:#2b2823; --muted:#7a7266; --line:#e6dfd3;
-  --accent:#2f5d46; --accent-ink:#fff; --soft:#e9efe9; --paper:#fff;
+  --accent:#2f5d46; --accent-ink:#fff; --soft:#e9efe9; --paper:#fff; --red:#b23a3a; --gold:#c49a3c;
 }
 @media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){--bg:#16150f;--card:#1d1c15;--ink:#ece6da;--muted:#9b9486;--line:#2d2b22;--accent:#8fc2a3;--accent-ink:#10150f;--soft:#232a23;--paper:#23221a}
+  :root:not([data-theme="light"]){--bg:#16150f;--card:#1d1c15;--ink:#ece6da;--muted:#9b9486;--line:#2d2b22;--accent:#8fc2a3;--accent-ink:#10150f;--soft:#232a23;--paper:#23221a;--red:#e0807a;--gold:#d9b865}
 }
-:root[data-theme="dark"]{--bg:#16150f;--card:#1d1c15;--ink:#ece6da;--muted:#9b9486;--line:#2d2b22;--accent:#8fc2a3;--accent-ink:#10150f;--soft:#232a23;--paper:#23221a}
+:root[data-theme="dark"]{--bg:#16150f;--card:#1d1c15;--ink:#ece6da;--muted:#9b9486;--line:#2d2b22;--accent:#8fc2a3;--accent-ink:#10150f;--soft:#232a23;--paper:#23221a;--red:#e0807a;--gold:#d9b865}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:Lora,Georgia,serif;line-height:1.75;-webkit-font-smoothing:antialiased}
@@ -44,13 +44,22 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .chip small{display:block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .chip b{display:block;font:600 19px/1.2 "Cormorant Garamond",serif}
 .chip:hover{border-color:var(--line)}
-.chip[aria-current="true"]{background:var(--accent);color:var(--accent-ink)}
+.chip[aria-current="true"]{background:var(--red);color:var(--accent-ink)}
 .chip[aria-current="true"] small{color:inherit;opacity:.8}
-.chip.today:not([aria-current="true"]){border-color:var(--accent)}
+.chip.today:not([aria-current="true"]){border-color:var(--red)}
+
+/* toques de natal */
+.garland{height:16px;background:linear-gradient(var(--line),var(--line)) center/100% 1px no-repeat,radial-gradient(circle at 10px 8px,var(--red) 4px,transparent 4.5px),radial-gradient(circle at 30px 8px,var(--gold) 4px,transparent 4.5px),radial-gradient(circle at 50px 8px,var(--accent) 4px,transparent 4.5px);background-size:100% 1px,60px 16px,60px 16px,60px 16px;background-repeat:no-repeat,repeat-x,repeat-x,repeat-x;animation:twinkle 3.2s ease-in-out infinite}
+@keyframes twinkle{50%{opacity:.6}}
+.snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+.snow i{position:absolute;top:-24px;color:var(--gold);opacity:.35;font-style:normal;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(calc(100vh + 48px)) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.snow{display:none}.garland{animation:none}}
 
 /* content */
 main.wrap{padding:52px 20px 30px}
-.day-n{font:500 12px/1 Inter,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);text-align:center}
+.day-n{font:500 12px/1 Inter,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--red);text-align:center}
+.day-n::before,.day-n::after{content:"❄";color:var(--gold);margin:0 .9em;letter-spacing:0}
 h2{font:600 clamp(30px,6vw,40px)/1.15 "Cormorant Garamond",serif;text-align:center;margin:12px 0 18px}
 .refs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 6px;padding:0;list-style:none}
 .refs li{font:400 13px Inter,sans-serif;color:var(--accent);background:var(--soft);padding:4px 12px;border-radius:999px}
@@ -58,12 +67,15 @@ h2{font:600 clamp(30px,6vw,40px)/1.15 "Cormorant Garamond",serif;text-align:cent
 .apoio-bloco{margin:0 0 18px}
 .apoio-bloco+.apoio-bloco{padding-top:18px;border-top:1px solid var(--line)}
 .apoio-ref{font:500 12px Inter,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
+.apoio-ref::before{content:"✦";color:var(--gold);margin-right:.6em}
 .apoio-nota{font:400 10.5px Inter,sans-serif;letter-spacing:.06em;color:var(--muted);opacity:.7;text-align:right;margin:0}
 .vs{margin:0 0 .5em;font-size:15.5px;line-height:1.6}
 .vs sup{font:500 11px Inter,sans-serif;color:var(--accent);margin-right:.3em}
 .vs-cap{font:500 12px Inter,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);margin:1.2em 0 .4em}
-.orn-img{margin:30px auto 34px;width:min(200px,56vw)}
-.orn-img img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:50%;background:#fff;box-shadow:0 1px 0 var(--line),0 10px 30px -14px rgba(120,40,40,.35)}
+.orn-img{position:relative;margin:64px auto 36px;width:min(200px,56vw)}
+.orn-img img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:50%;background:#fff;border:3px solid var(--gold);padding:6px;box-shadow:0 0 0 3px var(--red),0 14px 30px -12px rgba(120,40,40,.45)}
+.orn-img::before{content:"";position:absolute;left:50%;top:-37px;width:1.5px;height:34px;background:var(--gold);transform:translateX(-50%)}
+.orn-img::after{content:"";position:absolute;left:50%;top:-14px;width:30px;height:15px;transform:translateX(-50%);border-radius:5px 5px 2px 2px;background:linear-gradient(90deg,#9c7424,#e8cd78 45%,#b98d33);box-shadow:0 1px 2px rgba(0,0,0,.3)}
 .orn{text-align:center;color:var(--muted);letter-spacing:.6em;margin:26px 0 30px;font-size:13px}
 article p{margin:0 0 1.35em;font-size:18.5px;hyphens:auto;text-wrap:pretty}
 article p:first-of-type::first-letter{font:600 3.6em/.8 "Cormorant Garamond",serif;float:left;padding:.08em .1em 0 0;color:var(--accent)}
@@ -87,10 +99,12 @@ dialog dt{font:500 12px Inter,sans-serif;letter-spacing:.15em;text-transform:upp
 dialog dd{margin:0;font-size:15.5px}
 dialog a{color:var(--accent)}
 .close{float:right;font:400 22px/1 Inter,sans-serif;color:var(--muted)}
-@media print{.picker,.tools,.pager,.close{display:none}body{background:#fff;color:#000}}
+@media print{.snow,.garland,.picker,.tools,.pager,.close{display:none}body{background:#fff;color:#000}}
 </style>
 </head>
 <body>
+<div class="garland" aria-hidden="true"></div>
+<div class="snow" id="snow" aria-hidden="true"></div>
 <header class="wrap">
   <div class="eyebrow">Devocional do Advento</div>
   <h1>A Árvore de Jesus</h1>
@@ -110,6 +124,7 @@ dialog a{color:var(--accent)}
 
 <main class="wrap" id="main" aria-live="polite"></main>
 
+<div class="garland" aria-hidden="true"></div>
 <footer class="wrap" id="foot"></footer>
 
 <dialog id="dlg"><div class="dlg" id="dlgBody"></div></dialog>
@@ -223,6 +238,15 @@ dialog a{color:var(--accent)}
   dlg.addEventListener('click', function(e){ if(e.target === dlg) dlg.close(); });
 
   $('foot').innerHTML = esc(D.credits[0].replace(/\s+/g,' ')) ;
+
+  // neve
+  (function(){
+    var box = $('snow'), html = '';
+    for(var i = 0; i < 14; i++){
+      html += '<i style="left:' + (Math.random()*100).toFixed(1) + '%;font-size:' + (9 + Math.random()*10).toFixed(0) + 'px;animation-duration:' + (14 + Math.random()*16).toFixed(1) + 's;animation-delay:-' + (Math.random()*28).toFixed(1) + 's">❄</i>';
+    }
+    box.innerHTML = html;
+  })();
 
   // tema
   var root = document.documentElement;
