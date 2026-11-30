@@ -65,6 +65,10 @@ h2{font:600 clamp(30px,6vw,40px)/1.15 "Cormorant Garamond",serif;text-align:cent
 .grip::before{content:"";display:block;width:42px;height:4px;margin:0 auto;border-radius:2px;background:var(--line)}
 @keyframes up{from{transform:translateY(100%)}to{transform:none}}
 @media (prefers-reduced-motion:reduce){#dlgV[open]{animation:none}}
+.apoio{margin:0 0 30px}
+.apoio-bloco{margin:0 0 20px;padding:2px 0 2px 16px;border-left:2px solid var(--line)}
+.apoio-ref{font:500 12px Inter,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);margin:0 0 6px}
+.apoio-nota{font:400 12px Inter,sans-serif;color:var(--muted);margin:0}
 .vs{margin:0 0 .7em;font-size:17px;line-height:1.65}
 .vs sup{font:500 11px Inter,sans-serif;color:var(--accent);margin-right:.3em}
 .vs-cap{font:500 12px Inter,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);margin:1.2em 0 .4em}
@@ -165,16 +169,27 @@ dialog a{color:var(--accent)}
 
   // texto bíblico (NVI) das referências
   var V = window.VERSICULOS || {};
-  var dlgV = $('dlgV');
-  function showVerses(ref){
-    var lastCap = null, html = '';
-    V[ref].forEach(function(v){
-      if(v[0] !== lastCap){
-        lastCap = v[0];
-        if(ref.indexOf(':') === -1 || /,.*:/.test(ref)) html += '<div class="vs-cap">Capítulo ' + v[0] + '</div>';
-      }
+  var LIMITE = 12; // acima disso o texto fica na gaveta, aberto pelo chip
+  function inline(r){ return V[r] && V[r].length <= LIMITE; }
+  function versos(r){
+    var lastCap = null, html = '', multi = multiCap(r);
+    V[r].forEach(function(v){
+      if(multi && v[0] !== lastCap){ lastCap = v[0]; html += '<div class="vs-cap">Capítulo ' + v[0] + '</div>'; }
       html += '<p class="vs"><sup>' + v[1] + '</sup>' + esc(v[2]) + '</p>';
     });
+    return html;
+  }
+  function multiCap(r){ return r.indexOf(':') === -1 || /,.*:/.test(r); }
+  function apoio(refs){
+    var blocos = refs.filter(inline);
+    if(!blocos.length) return '';
+    return '<section class="apoio" aria-label="Texto bíblico de apoio">' + blocos.map(function(r){
+      return '<div class="apoio-bloco"><h3 class="apoio-ref">' + esc(r) + '</h3>' + versos(r) + '</div>';
+    }).join('') + '<p class="apoio-nota">Nova Versão Internacional (NVI)</p></section>';
+  }
+  var dlgV = $('dlgV');
+  function showVerses(ref){
+    var html = versos(ref);
     $('dlgVBody').innerHTML = '<button class="close" aria-label="Fechar" id="xV">×</button><h3>' + esc(ref) + '</h3>' + html +
       '<p class="vs-src">Nova Versão Internacional (NVI)</p>';
     $('xV').onclick = function(){ dlgV.close(); };
@@ -210,9 +225,10 @@ dialog a{color:var(--accent)}
       '<div class="day-n">Dia ' + x.day + ' de ' + days.length + '</div>' +
       '<h2>' + esc(title(x.title)) + '</h2>' +
       '<ul class="refs">' + x.references.map(function(r){
-        return V[r] ? '<li class="has-text" role="button" tabindex="0" data-ref="'+esc(r)+'" title="Ler o texto (NVI)">'+esc(r)+'</li>' : '<li>'+esc(r)+'</li>';
+        return V[r] && !inline(r) ? '<li class="has-text" role="button" tabindex="0" data-ref="'+esc(r)+'" title="Ler o texto (NVI)">'+esc(r)+'</li>' : '<li>'+esc(r)+'</li>';
       }).join('') + '</ul>' +
       '<figure class="orn-img"><img src="' + esc(x.image) + '" width="520" height="520" alt="Enfeite do dia ' + x.day + ': ' + esc(title(x.title)) + '"></figure>' +
+      apoio(x.references) +
       '<article>' + x.paragraphs.map(function(p){return '<p>'+esc(p)+'</p>'}).join('') + '</article>' +
       '<div class="pager">' +
         '<button id="pp"' + (n===1?' disabled':'') + '>← ' + (n>1 ? esc(title(days[n-2].title)) : '') + '</button>' +
